@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}登入 - 客戶管理系統{% endblock %}
+
+{% block content %}
+<header>
+    <h1>登入</h1>
+</header>
+
+<form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label for="username">{{ form.username.label.text }}</label>
+    {{ form.username(id='username') }}
+    {% for error in form.username.errors %}
+    <small>{{ error }}</small>
+    {% endfor %}
+
+    <label for="password">{{ form.password.label.text }}</label>
+    {{ form.password(id='password') }}
+    {% for error in form.password.errors %}
+    <small>{{ error }}</small>
+    {% endfor %}
+
+    {{ form.submit() }}
+</form>
+
+<p><a href="{{ url_for('index') }}">返回首頁</a></p>
+{% endblock %}
